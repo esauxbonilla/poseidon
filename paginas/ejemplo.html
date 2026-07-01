@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POSEIDON — Nueva Colección Hades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rojo: #CC0000;
+      --negro: #0a0a0a;
+      --gris: #111111;
+      --gris-borde: #222222;
+      --blanco: #FFFFFF;
+      --texto-secundario: #999999;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--negro);
+      color: var(--blanco);
+      font-family: 'Inter', sans-serif;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: var(--negro);
+      border-bottom: 1px solid var(--gris-borde);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--blanco);
+      text-decoration: none;
+    }
+
+    nav .logo span { color: var(--rojo); }
+
+    nav .volver {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--texto-secundario);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav .volver:hover { color: var(--blanco); }
+
+    .page-hero {
+      padding: 80px 40px 60px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .page-hero .etiqueta {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--rojo);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-hero .etiqueta::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--rojo);
+    }
+
+    .page-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 7vw, 80px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .page-hero .meta {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--texto-secundario);
+    }
+
+    .contenido {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 40px 100px;
+    }
+
+    .contenido p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #cccccc;
+      margin-bottom: 28px;
+    }
+
+    .contenido h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 2px;
+      margin: 48px 0 20px;
+    }
+
+    .contenido blockquote {
+      border-left: 3px solid var(--rojo);
+      padding: 4px 0 4px 24px;
+      margin: 36px 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: var(--blanco);
+      line-height: 1.2;
+    }
+
+    footer {
+      padding: 40px;
+      border-top: 1px solid var(--gris-borde);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 4px;
+    }
+
+    footer p { font-size: 12px; color: var(--texto-secundario); }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .page-hero { padding: 48px 20px 40px; }
+      .contenido { padding: 40px 20px 60px; }
+      footer { padding: 32px 20px; flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html" class="logo">POSEI<span>D</span>ON</a>
+    <a href="../index.html" class="volver">← Volver</a>
+  </nav>
+
+  <section class="page-hero">
+    <p class="etiqueta">Drop</p>
+    <h1>NUEVA COLECCIÓN<br>HADES</h1>
+    <p class="meta">Julio 2026</p>
+  </section>
+
+  <article class="contenido">
+    <p>
+      La colección más oscura de Poseidon llega cargada de simbolismo griego. Hades,
+      el dios del inframundo, representa la fuerza que existe en la oscuridad — la que
+      no busca ser vista, pero que mueve montañas.
+    </p>
+
+    <h2>EL CONCEPTO</h2>
+
+    <p>
+      Cada pieza de la colección Hades fue diseñada para quienes entrenan en silencio
+      y ganan en público. Gráficos intensos, cortes oversized y telas premium que
+      aguantan lo que tú aguantas.
+    </p>
+
+    <blockquote>
+      "DEL INFRAMUNDO A LA CIMA. ESA ES LA RUTA DEL GUERRERO."
+    </blockquote>
+
+    <p>
+      Disponible en la tienda oficial. Stock limitado — una vez que se agota, no regresa.
+      Así como Hades: exclusivo, oscuro y definitivo.
+    </p>
+  </article>
+
+  <footer>
+    <span class="logo">POSEIDON</span>
+    <p>© 2026 Poseidon Clothing. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

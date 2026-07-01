@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Team Poseidón — Convocatoria abierta. Esto no es un patrocinio. Es un lugar que se gana." />
+  <title>TEAM POSEIDÓN — Convocatoria Abierta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── VARIABLES ── */
+    :root {
+      --rojo:   #C41E1E;
+      --rojo-h: #D32F2F;
+      --negro:  #0a0a0a;
+      --gris:   #131313;
+      --card:   #0f0f0f;
+      --borde:  #242424;
+      --blanco: #ffffff;
+      --muted:  #777777;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── GRAIN ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: -100px;
+      width: calc(100% + 200px);
+      height: calc(100% + 200px);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)'/%3E%3C/svg%3E");
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 9999;
+      animation: grain 9s steps(8) infinite;
+    }
+
+    @keyframes grain {
+      0%   { transform: translate(0,0); }
+      25%  { transform: translate(-5%,-5%); }
+      50%  { transform: translate(5%,-5%); }
+      75%  { transform: translate(-5%, 5%); }
+      100% { transform: translate(5%, 5%); }
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { position: relative; overflow: hidden; }
+
+    /* ── WATERMARK ── */
+    .wm {
+      position: absolute;
+      font-size: clamp(180px, 30vw, 360px);
+      opacity: 0.03;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      z-index: 0;
+    }
+
+    /* ── TYPOGRAPHY HELPERS ── */
+    .red { color: var(--rojo); }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .sec-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(42px, 8vw, 84px);
+      line-height: 0.93;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+    }
+
+    .body-text {
+      font-size: clamp(15px, 1.8vw, 17px);
+      line-height: 1.85;
+      color: #bbbbbb;
+      max-width: 600px;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .anim {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.75s cubic-bezier(0.22,1,0.36,1);
+    }
+    .anim.in       { opacity: 1; transform: none; }
+    .d1            { transition-delay: 0.08s; }
+    .d2            { transition-delay: 0.16s; }
+    .d3            { transition-delay: 0.24s; }
+    .d4            { transition-delay: 0.32s; }
+    .d5            { transition-delay: 0.40s; }
+
+
+    /* ══════════════════════════════════════════
+       S1 — HERO
+    ══════════════════════════════════════════ */
+    #hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: clamp(64px, 9vw, 110px);
+      background:
+        radial-gradient(ellipse 80% 60% at 75% 20%, rgba(120,0,0,0.18) 0%, transparent 70%),
+        var(--negro);
+    }
+
+    #hero .wm { right: -4%; top: 50%; transform: translateY(-50%); }
+
+    .hero-label {
+      font-size: clamp(10px, 2vw, 12px);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--rojo);
+      margin-bottom: 22px;
+      position: relative; z-index: 1;
+    }
+
+    .hero-h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(68px, 15vw, 168px);
+      line-height: 0.86;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      position: relative; z-index: 1;
+      margin-bottom: 26px;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 2.2vw, 19px);
+      color: #c0c0c0;
+      line-height: 1.6;
+      max-width: 500px;
+      margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+
+    .hero-accent {
+      font-size: clamp(12px, 1.8vw, 15px);
+      font-weight: 600;
+      color: var(--rojo);
+      letter-spacing: 0.5px;
+      margin-bottom: 54px;
+      position: relative; z-index: 1;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      position: relative; z-index: 1;
+    }
+
+    .bounce { animation: arrowbounce 2.2s ease-in-out infinite; display: inline-block; }
+
+    @keyframes arrowbounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(7px); }
+    }
+
+
+    /* ══════════════════════════════════════════
+       S2 — BUSCAMOS
+    ══════════════════════════════════════════ */
+    #buscamos {
+      padding: clamp(88px, 11vw, 148px) 0;
+      border-top: 1px solid var(--borde);
+    }
+
+    #buscamos .wm { right: -6%; bottom: -12%; }
+    #buscamos .body-text { position: relative; z-index: 1; }
+
+
+    /* ══════════════════════════════════════════
+       S2.5 — REQUISITOS
+    ══════════════════════════════════════════ */
+    #requisitos {
+      padding: clamp(88px, 11vw, 148px) 0;
+      background: var(--gris);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    #requisitos .wm { left: -6%; top: -10%; }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      margin-top: 44px;
+      background: var(--borde);
+      border: 1px solid var(--borde);
+    }
+
+    @media (min-width: 720px) {
+      .req-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .req-card {
+      background: var(--card);
+      padding: 36px 30px 40px;
+      transition: background 0.25s;
+    }
+
+    .req-card:hover { background: #141414; }
+
+    .req-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 40px;
+      color: var(--rojo);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .req-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(22px, 3.2vw, 28px);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .req-desc {
+      font-size: 14px;
+      color: #a0a0a0;
+      line-height: 1.7;
+    }
+
+
+    /* ══════════════════════════════════════════
+       S3 — EJÉRCITO
+    ══════════════════════════════════════════ */
+    #ejercito {
+      padding: clamp(88px, 11vw, 148px) 0;
+      background: var(--gris);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    #ejercito .wm { right: -5%; top: 50%; transform: translateY(-50%); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      border: 1px solid var(--borde);
+      color: var(--muted);
+    }
+
+
+    /* ══════════════════════════════════════════
+       S4 — NIVELES
+    ══════════════════════════════════════════ */
+    #niveles {
+      padding: clamp(88px, 11vw, 148px) 0;
+      border-top: 1px solid var(--borde);
+    }
+
+    .niveles-header { margin-bottom: 60px; }
+
+    .niveles-sub {
+      font-size: clamp(13px, 1.8vw, 15px);
+      color: var(--muted);
+      margin-top: -12px;
+    }
+
+    /* Desktop staircase */
+    .niveles-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .niveles-grid {
+        flex-direction: row;
+        gap: 2px;
+        align-items: flex-end;
+      }
+      .nivel-card:nth-child(2) { margin-bottom: 64px; }
+      .nivel-card:nth-child(3) { margin-bottom: 128px; }
+    }
+
+    .nivel-card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--borde);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s;
+    }
+
+    .nivel-card:hover                  { border-color: #3a3a3a; }
+    .nivel-card:nth-child(2):hover     { border-color: var(--rojo); }
+    .nivel-card:nth-child(3)           { border-color: #303030; }
+    .nivel-card:nth-child(3):hover     { border-color: var(--blanco); }
+
+    .nivel-head {
+      padding: 26px 26px 20px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .nivel-num {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .nivel-num.w { color: rgba(255,255,255,0.5); }
+
+    .nivel-nombre {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(26px, 4vw, 34px);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .nivel-nombre.rojo   { color: var(--rojo); }
+    .nivel-nombre.blanco { color: var(--blanco); }
+
+    .nivel-tag-text {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .nivel-body {
+      padding: 22px 26px 30px;
+      flex: 1;
+    }
+
+    .n-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: #a0a0a0;
+      line-height: 1.55;
+      padding: 10px 0;
+      border-bottom: 1px solid #181818;
+    }
+
+    .n-item:last-child { border-bottom: none; }
+
+    .n-check       { color: var(--rojo); flex-shrink: 0; font-size: 11px; margin-top: 2px; }
+    .n-check.blanco { color: rgba(255,255,255,0.4); }
+
+    .nivel-misterio {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+
+    /* ══════════════════════════════════════════
+       S5 — ARMADURA
+    ══════════════════════════════════════════ */
+    #armadura {
+      padding: clamp(88px, 11vw, 148px) 0;
+      background: var(--gris);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .armadura-intro { margin-bottom: 52px; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 24px;
+      padding: 38px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .step:first-of-type { border-top: 1px solid var(--borde); }
+
+    .step-n {
+      font-family: 'Anton', sans-serif;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--rojo);
+      letter-spacing: -1px;
+    }
+
+    .step-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(18px, 3.5vw, 26px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: #a0a0a0;
+      line-height: 1.75;
+    }
+
+    .armadura-cierre {
+      margin-top: 44px;
+      padding-top: 40px;
+      border-top: 1px solid var(--borde);
+      font-size: clamp(14px, 1.8vw, 16px);
+      color: #a0a0a0;
+      line-height: 1.85;
+      max-width: 600px;
+    }
+
+    @media (max-width: 500px) {
+      .step { grid-template-columns: 48px 1fr; gap: 16px; }
+      .step-n { font-size: 40px; }
+    }
+
+
+    /* ══════════════════════════════════════════
+       S6 — PACTO
+    ══════════════════════════════════════════ */
+    #pacto {
+      padding: clamp(88px, 11vw, 148px) 0;
+      border-top: 1px solid var(--borde);
+    }
+
+    #pacto .wm { right: -5%; bottom: -10%; }
+
+    .pacto-list {
+      list-style: none;
+      max-width: 640px;
+      margin: 40px 0 44px;
+    }
+
+    .p-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      font-size: clamp(14px, 1.8vw, 16px);
+      color: #cccccc;
+      line-height: 1.65;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--borde);
+      position: relative; z-index: 1;
+    }
+
+    .p-item:first-child { border-top: 1px solid var(--borde); }
+
+    .p-dash { color: var(--rojo); flex-shrink: 0; }
+
+    .pacto-cierre {
+      font-size: clamp(14px, 1.8vw, 16px);
+      color: var(--rojo);
+      font-weight: 600;
+      line-height: 1.6;
+      max-width: 600px;
+      position: relative; z-index: 1;
+    }
+
+
+    /* ══════════════════════════════════════════
+       S7 — CTA
+    ══════════════════════════════════════════ */
+    #cta {
+      padding: clamp(100px, 13vw, 168px) 0;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(120,0,0,0.2) 0%, transparent 70%),
+        var(--negro);
+      border-top: 1px solid var(--borde);
+    }
+
+    #cta .wm {
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(240px, 45vw, 520px);
+      opacity: 0.02;
+    }
+
+    .cta-h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(34px, 6.5vw, 68px);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      position: relative; z-index: 1;
+    }
+
+    .cta-p {
+      font-size: clamp(14px, 1.8vw, 16px);
+      color: #a0a0a0;
+      max-width: 440px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+      position: relative; z-index: 1;
+    }
+
+    .forja-word {
+      display: block;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(56px, 12vw, 120px);
+      color: var(--rojo);
+      letter-spacing: 10px;
+      line-height: 1;
+      margin-bottom: 14px;
+      position: relative; z-index: 1;
+    }
+
+    .cta-inst {
+      font-size: clamp(13px, 1.7vw, 15px);
+      color: #888;
+      margin-bottom: 52px;
+      line-height: 1.7;
+      position: relative; z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--rojo);
+      color: var(--blanco);
+      text-decoration: none;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(17px, 3vw, 22px);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 22px 56px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.25s;
+      position: relative; z-index: 1;
+    }
+
+    .btn:hover {
+      background: var(--rojo-h);
+      transform: scale(1.03);
+      box-shadow: 0 0 48px rgba(196,30,30,0.45);
+    }
+
+    .btn:active { transform: scale(0.99); }
+
+    @media (max-width: 500px) {
+      .btn { width: 100%; justify-content: center; padding: 20px 32px; }
+    }
+
+
+    /* ══════════════════════════════════════════
+       S8 — CIERRE + FOOTER
+    ══════════════════════════════════════════ */
+    #cierre {
+      padding: clamp(88px, 11vw, 148px) 0 0;
+      text-align: center;
+      border-top: 1px solid var(--borde);
+    }
+
+    .cierre-frase {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(26px, 5.5vw, 60px);
+      line-height: 1.1;
+      text-transform: uppercase;
+      max-width: 820px;
+      margin: 0 auto 36px;
+    }
+
+    .cierre-sub {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .cierre-fecha {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(40px, 9vw, 80px);
+      color: var(--rojo);
+      letter-spacing: 6px;
+    }
+
+    .footer-bar {
+      margin-top: clamp(64px, 9vw, 112px);
+      padding: 28px 24px;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 17px;
+      letter-spacing: 7px;
+    }
+
+    .footer-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--borde);
+    }
+
+    .footer-tagline {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       S1 — HERO
+  ══════════════════════════════════════════ -->
+  <section id="hero">
+    <span class="wm" aria-hidden="true">🔱</span>
+    <div class="container">
+      <p class="hero-label anim">TEAM POSEIDÓN</p>
+      <h1 class="hero-h1 anim d1">CONVOCATORIA<br>ABIERTA</h1>
+      <p class="hero-sub anim d2">Poseidón abre sus puertas a nuevo talento para representar la marca.</p>
+      <p class="hero-accent anim d3">Esto no es un patrocinio. Es un lugar que se gana.</p>
+      <span class="scroll-cue anim d4">Desliza para saber cómo entrar <span class="bounce">↓</span></span>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       S2 — BUSCAMOS
+  ══════════════════════════════════════════ -->
+  <section id="buscamos">
+    <span class="wm" style="right:-6%;bottom:-14%;" aria-hidden="true">🔱</span>
+    <div class="container">
+      <p class="eyebrow anim">Quiénes</p>
+      <h2 class="sec-title anim d1">BUSCAMOS<br>GUERREROS,<br>NO SEGUIDORES</h2>
+      <p class="body-text anim d2">
+        Gente que entrena, que compite, que crea contenido y que ya vive esto…
+        aunque todavía no traiga una marca detrás. Si ya lo haces gratis, imagínate
+        hacerlo con <span class="red">Poseidón</span> contigo.
+      </p>
+      <p class="body-text anim d3" style="margin-top:18px;">
+        Como todo lo que vale la pena… no es para cualquiera.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       S2.5 — REQUISITOS
+  ══════════════════════════════════════════ -->
+  <section id="requisitos">
+    <span class="wm" style="left:-6%;top:-10%;" aria-hidden="true">🔱</span>
+    <div class="container">
+      <p class="eyebrow anim">Lo mínimo para entrar</p>
+      <h2 class="sec-title anim d1">LOS<br>REQUISITOS</h2>
+      <p class="body-text anim d2">
+        Antes de tocar la puerta del Olimpo, esto es lo que tienes que traer. Sin excepciones.
+      </p>
+
+      <div class="req-grid">
+        <div class="req-card anim d1">
+          <div class="req-num">01</div>
+          <h3 class="req-title">MÍNIMO <span class="red">2,000</span> SEGUIDORES</h3>
+          <p class="req-desc">
+            Necesitas una comunidad real que ya te siga. Ese es el piso de entrada — de ahí para arriba.
+          </p>
+        </div>
+
+        <div class="req-card anim d2">
+          <div class="req-num">02</div>
+          <h3 class="req-title">ENTRENAR UNA <span class="red">DISCIPLINA</span></h3>
+          <p class="req-desc">
+            Gym, lucha, boxeo, fitness, fútbol, taekwondo… lo que sea. Pero lo entrenas en serio y lo vives.
+          </p>
+        </div>
+
+        <div class="req-card anim d3">
+          <div class="req-num">03</div>
+          <h3 class="req-title">CONTENIDO <span class="red">FITNESS</span></h3>
+          <p class="req-desc">
+            Tu contenido tiene que ir por la línea fitness y deportiva. Es el mundo de Poseidón, y ahí es donde te movemos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       S3 — EJÉRCITO
+  ══════════════════════════════════════════ -->
+  <section id="ejercito">
+    <span class="wm" style="right:-5%;top:50%;transform:translateY(-50%);" aria-hidden="true">🔱</span>
+    <div class="container">
+      <p class="eyebrow anim">La comunidad</p>
+      <h2 class="sec-title anim d1">NO LLEGAS SOLO.<br>LLEGAS A UN<br>EJÉRCITO.</h2>
+      <p class="body-text anim d2">
+        Detrás de Poseidón ya hay atletas de varias disciplinas:
+        <span class="red">gym, lucha, boxeo, fitness, fútbol, taekwondo</span> y más.
+        El gym nos une a todos. La disciplina nos define.
+        Ahora abrimos espacio para los que siguen. 🔱
+      </p>
+      <div class="tags anim d3">
+        <span class="tag">GYM</span>
+        <span class="tag">LUCHA</span>
+        <span class="tag">BOXEO</span>
+        <span class="tag">FITNESS</span>
+        <span class="tag">FÚTBOL</span>
+        <span class="tag">TAEKWONDO</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       S4 — NIVELES
+  ══════════════════════════════════════════ -->
+  <section id="niveles">
+    <div class="container">
+      <div class="niveles-header">
+        <p class="eyebrow anim">La estructura</p>
+        <h2 class="sec-title anim d1">AQUÍ NADIE<br>EMPIEZA ARRIBA.<br>SE SUBE FORJÁNDOSE.</h2>
+        <p class="niveles-sub anim d2">No regalamos por promesa. Damos beneficios por resultado.</p>
+      </div>
+
+      <div class="niveles-grid">
+
+        <!-- NIVEL 1 — ASPIRANTE -->
+        <div class="nivel-card anim d1">
+          <div class="nivel-head">
+            <p class="nivel-num">NIVEL 01</p>
+            <h3 class="nivel-nombre">ASPIRANTE</h3>
+            <p class="nivel-tag-text">"Tu entrada al Olimpo. Empiezas a forjar tu nombre."</p>
+          </div>
+          <div class="nivel-body">
+            <div class="n-item"><span class="n-check">▸</span><span><strong>30% de descuento</strong> personal permanente en todo el sitio</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span><strong>5% de comisión</strong> por cada venta que generes</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span><strong>10% de descuento</strong> para tus seguidores con tu código</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span>Una <strong>prenda gratis</strong> por cada $10,000 que generes</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span>Guía de Creador Poseidón — el arma para crear contenido que vende</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span>Posibilidad de aparecer en las redes oficiales de Poseidón</span></div>
+          </div>
+        </div>
+
+        <!-- NIVEL 2 — REPRESENTANTE -->
+        <div class="nivel-card anim d2">
+          <div class="nivel-head">
+            <p class="nivel-num">NIVEL 02</p>
+            <h3 class="nivel-nombre rojo">REPRESENTANTE</h3>
+            <p class="nivel-tag-text">"Ya no eres promesa. Eres resultado. Aquí empieza el juego de verdad."</p>
+          </div>
+          <div class="nivel-body">
+            <div class="n-item"><span class="n-check">▸</span><span>Todo lo de <strong>Aspirante</strong> +</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span>Comisión que sube al <strong class="red">10%</strong></span></div>
+            <div class="n-item"><span class="n-check">▸</span><span><strong>Prendas gratis</strong> cada mes</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span>Presencia <strong>recurrente</strong> en las redes de Poseidón</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span>Invitaciones a retos, eventos y proyectos internos</span></div>
+            <div class="n-item"><span class="n-check">▸</span><span>Invitaciones a <strong>sesiones de fotos</strong> con la marca</span></div>
+          </div>
+        </div>
+
+        <!-- NIVEL 3 — ATLETA OFICIAL -->
+        <div class="nivel-card anim d3">
+          <div class="nivel-head">
+            <p class="nivel-num w">NIVEL 03</p>
+            <h3 class="nivel-nombre blanco">ATLETA OFICIAL</h3>
+            <p class="nivel-tag-text">"El nivel más alto. Reservado para los más letales y consistentes."</p>
+          </div>
+          <div class="nivel-body">
+            <p class="nivel-misterio">
+              Los beneficios de este nivel se hablan cara a cara.
+              Ropa, colaboraciones, presencia de marca y proyectos
+              que no cualquiera toca.
+            </p>
+            <br>
+            <p class="nivel-misterio" style="color:#555;">
+              No se llega pidiéndolo.<br>Se llega demostrándolo. 🔱
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       S5 — ARMADURA
+  ══════════════════════════════════════════ -->
+  <section id="armadura">
+    <div class="container">
+      <div class="armadura-intro">
+        <p class="eyebrow anim">La prueba de entrada</p>
+        <h2 class="sec-title anim d1">PRIMERO,<br>FORJA TU<br>ARMADURA</h2>
+        <p class="body-text anim d2">
+          No queremos perder tu tiempo ni el nuestro. Antes de entrar al Team,
+          tienes que demostrar que vas en serio. Un solo reto:
+        </p>
+      </div>
+
+      <div class="step anim">
+        <div class="step-n">01</div>
+        <div>
+          <h3 class="step-title">RECLAMA TU ARMADURA</h3>
+          <p class="step-desc">
+            Haz tu primer pedido Poseidón con <strong class="red">25% de descuento</strong> de entrada.
+            Con ese pedido se activa tu <strong>código personal</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="step anim d1">
+        <div class="step-n">02</div>
+        <div>
+          <h3 class="step-title">DEMUESTRA DE QUÉ ESTÁS HECHO</h3>
+          <p class="step-desc">
+            Sube <strong class="red">3 reels y 3 stories</strong> a la semana usando la prenda,
+            siguiendo la <strong>Guía de Creador Poseidón</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="step anim d2">
+        <div class="step-n">03</div>
+        <div>
+          <h3 class="step-title">LA META</h3>
+          <p class="step-desc">
+            Genera <strong class="red">$7,000 MXN</strong> en ventas en <strong>14 días</strong> con tu código.
+            Y sí: tú también compras con tu código.
+          </p>
+        </div>
+      </div>
+
+      <p class="armadura-cierre anim">
+        Cumple esto y entras formalmente al Team con todos los beneficios de
+        <strong class="red">Aspirante</strong> desde el día uno. De ahí, subes según lo que muevas.
+        El que desaparece, sale. El que aparece todos los días, escala.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       S6 — PACTO
+  ══════════════════════════════════════════ -->
+  <section id="pacto">
+    <span class="wm" style="right:-5%;bottom:-12%;" aria-hidden="true">🔱</span>
+    <div class="container">
+      <p class="eyebrow anim">Las reglas</p>
+      <h2 class="sec-title anim d1">EL PACTO</h2>
+      <p class="body-text anim d2">
+        Representar a Poseidón no es traer la prenda puesta. Es moverla.
+        Lo mínimo para seguir dentro:
+      </p>
+
+      <ul class="pacto-list">
+        <li class="p-item anim d1"><span class="p-dash">—</span><span><strong>3 stories</strong> a la semana mostrando producto, entrenamiento o comunidad</span></li>
+        <li class="p-item anim d2"><span class="p-dash">—</span><span><strong>3 reels</strong> a la semana (entrenando, lifestyle, unboxing o prenda)</span></li>
+        <li class="p-item anim d3"><span class="p-dash">—</span><span>Comprar y moverte con tu propio <strong>código</strong></span></li>
+        <li class="p-item anim d4"><span class="p-dash">—</span><span>Apoyo activo a la <strong>comunidad Poseidón</strong></span></li>
+      </ul>
+
+      <p class="pacto-cierre anim">
+        El que no cumple, deja su lugar a alguien que sí quiere estar.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       S7 — CTA
+  ══════════════════════════════════════════ -->
+  <section id="cta">
+    <span class="wm" style="left:50%;top:50%;transform:translate(-50%,-50%);" aria-hidden="true">🔱</span>
+    <div class="container">
+      <h2 class="cta-h2 anim">¿LISTO PARA<br>GANARTE TU LUGAR?</h2>
+      <p class="cta-p anim d1">Si leíste hasta aquí y de verdad vas con todo, este es tu paso final.</p>
+      <span class="forja-word anim d2">FORJA</span>
+      <p class="cta-inst anim d3">
+        Regresa a nuestro Instagram y mándanos la palabra
+        <strong style="color:var(--blanco);">FORJA</strong> por mensaje.
+        Esa palabra activa tu código y tu lugar dentro del Team.
+      </p>
+      <a href="#" class="btn anim d4">ACTIVAR MI LUGAR 🔱</a>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       S8 — CIERRE + FOOTER
+  ══════════════════════════════════════════ -->
+  <section id="cierre">
+    <div class="container">
+      <h2 class="cierre-frase anim">Los dioses no anuncian su regreso. Lo hacen sentir.</h2>
+      <p class="cierre-sub anim d1">La nueva era empieza el</p>
+      <p class="cierre-fecha anim d2">1.07.26 🔱</p>
+
+      <div class="footer-bar">
+        <span class="footer-logo">POSEIDÓN</span>
+        <span class="footer-sep"></span>
+        <span class="footer-tagline">Forjamos guerreros.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+    document.querySelectorAll('.anim').forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
